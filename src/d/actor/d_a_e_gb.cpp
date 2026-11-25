@@ -1694,7 +1694,7 @@ static cPhs_Step daE_GB_Create(fopAc_ac_c* actor) {
         }
 
         actor->attention_info.flags = fopAc_AttnFlag_BATTLE_e;
-        actor->field_0x560 = actor->health = 90;
+        actor->field_0x560 = actor->health = 70;
 
         i_this->stts.Init(253, 0, actor);
         i_this->headSph.Set(head_cc_sph_src);
