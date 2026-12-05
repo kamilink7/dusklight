@@ -357,7 +357,7 @@ static int fopAc_Execute(void* i_this) {
             #endif
 
             #if TARGET_PC
-            if (titleHold && dusk::getSettings().game.titleScreenStage != dusk::TitleScreenStage::VANILLA) {
+            if (titleHold && dusk::getSettings().game.titleScreenStage.getValue() != dusk::TitleScreenStage::VANILLA) {
                 fopAcM_OnCondition(actor, fopAcCnd_TITLE_FROZEN_e);
             }
             #endif
