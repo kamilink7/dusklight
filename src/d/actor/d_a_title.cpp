@@ -279,11 +279,13 @@ int daTitle_c::Execute() {
 #if TARGET_PC
     if (dusk::gamemode::getGameModeManager().isCurrentGameMode(dusk::gamemode::kVanillaGameModeId) ||
         dusk::gamemode::getGameModeManager().isCurrentGameMode("randomizer_dev.twilitrealm.randomizer")) {
-        titleScene_proc();
-        if (getLoadedTitleStage() != dusk::getSettings().game.titleScreenStage.getValue()) {
-            if (dScnPly_c::isOpening() && !mDoRst::isReset()) {
-                if (!JUTGamePad::C3ButtonReset::sResetSwitchPushing) TITLE_DEBUG_LOG("daTitle mismatch -> reset");
-                JUTGamePad::C3ButtonReset::sResetSwitchPushing = true;
+        if (dusk::getSettings().game.titleScreenStage.getValue() != dusk::TitleScreenStage::VANILLA) {
+            titleScene_proc();
+            if (getLoadedTitleStage() != dusk::getSettings().game.titleScreenStage.getValue()) {
+                if (dScnPly_c::isOpening() && !mDoRst::isReset()) {
+                    if (!JUTGamePad::C3ButtonReset::sResetSwitchPushing) TITLE_DEBUG_LOG("daTitle mismatch -> reset");
+                    JUTGamePad::C3ButtonReset::sResetSwitchPushing = true;
+                }
             }
         }
     }

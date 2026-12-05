@@ -331,7 +331,8 @@ static int fopAc_Execute(void* i_this) {
         // their models are posed before they freeze.
         const bool titleHold = dScnPly_c::isOpeningHold() &&
             (fopAcM_GetGroup(actor) == fopAc_PLAYER_e || fopAcM_GetGroup(actor) == fopAc_ENEMY_e);
-        if (titleHold && fopAcM_CheckCondition(actor, fopAcCnd_TITLE_FROZEN_e)) {
+        if (titleHold && fopAcM_CheckCondition(actor, fopAcCnd_TITLE_FROZEN_e)
+            &&  dusk::getSettings().game.titleScreenStage.getValue() != dusk::TitleScreenStage::VANILLA) {
             move = 0;
         }
         #endif
@@ -356,7 +357,7 @@ static int fopAc_Execute(void* i_this) {
             #endif
 
             #if TARGET_PC
-            if (titleHold) {
+            if (titleHold && dusk::getSettings().game.titleScreenStage != dusk::TitleScreenStage::VANILLA) {
                 fopAcM_OnCondition(actor, fopAcCnd_TITLE_FROZEN_e);
             }
             #endif

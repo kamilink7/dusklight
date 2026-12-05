@@ -1229,7 +1229,8 @@ void setNextStageFromConfig() {
         dComIfGp_setNextStage("F_SP117", 1, 1, 0);
     }
     else {
-        dComIfGp_setNextStage("F_SP108", 0, 5, 1);
+        // Vanilla stage params
+        dComIfGp_setNextStage("F_SP102", 100, 0, 10);
     }
 }
 #endif

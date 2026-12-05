@@ -103,8 +103,9 @@ enum class TitleScreenBGM : u8 {
 };
 
 enum class TitleScreenStage : u8 {
-    FOGGY_GROVE = 0,
-    PEDESTAL_OF_TIME = 1,
+    VANILLA = 0,
+    FOGGY_GROVE = 1,
+    PEDESTAL_OF_TIME = 2,
 };
 
 namespace config {

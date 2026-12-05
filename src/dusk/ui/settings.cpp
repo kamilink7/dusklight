@@ -137,6 +137,7 @@ constexpr std::array kTitleScreenBGM = {
 };
 
 constexpr std::array kTitleScreenStage = {
+    "Vanilla",
     "Faron Woods Foggy Grove",
     "Pedestal of Time",
 };
