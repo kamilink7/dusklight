@@ -18481,7 +18481,7 @@ int daAlink_c::execute() {
             // Dodge cancel & targeted/shielded roll tree
             int direction = getCutDirection();
             if ((checkNoResetFlg2(FLG2_UNK_8000000) && dusk::getSettings().game.enableManualShield) || (dusk::getSettings().game.dodgeCancel
-                && mComboCutCount != 0 && mComboCutCount != 4 && (mDoCPd_c::getHoldLockR(PAD_1) || mDoCPd_c::getTrigR(PAD_1)))) {
+                && mComboCutCount != 0 && mComboCutCount != 4 && (mDoCPd_c::getHoldLockR(PAD_1) || mDoCPd_c::getTrigR(PAD_1) || dusk::getSettings().game.toggleRDodge))) {
                 if (mDoCPd_c::getTrigA(PAD_1)) {
                     if (direction == DIR_LEFT && !(dusk::getSettings().game.toggleRDodge && (mDoCPd_c::getHoldLockR(PAD_1) || mDoCPd_c::getTrigR(PAD_1)))) {
                         procSideRollInit(2);
