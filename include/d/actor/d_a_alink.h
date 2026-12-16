@@ -3480,7 +3480,7 @@ public:
 
     u32 checkModeFlg(u32 i_flag) const { return mModeFlg & i_flag; }
 
-    BOOL checkSmallUpperGuardAnime() const { return checkUpperAnime(dRes_ID_ALANM_BCK_ATDEFS_e); }
+    BOOL checkSmallUpperGuardAnime() const { return checkUpperAnime(dRes_ID_ALANM_BCK_ATDEFS_e) || checkUpperAnime(dRes_ID_ALANM_BCK_CROUCHDEFS_e); }
     BOOL checkFmChainGrabAnime() const { return checkUpperAnime(dRes_ID_ALANM_BCK_CHAIN_e) || checkUpperAnime(dRes_ID_ALANM_BCK_WL_CHAIN_e); }
 
     BOOL checkAttentionLock() { return mAttention->Lockon(); }
