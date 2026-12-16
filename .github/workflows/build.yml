@@ -291,6 +291,8 @@ jobs:
   build-windows:
     name: Build Windows (${{matrix.name}})
     runs-on: ${{matrix.runner}}
+    env:
+      MSVC_TOOLSET: "14.51"
 
     strategy:
       fail-fast: false
@@ -322,10 +324,49 @@ jobs:
           fetch-tags: true
           submodules: recursive
 
+      # Pin MSVC to 14.51. MSVC 14.52 (VS 18.12, runner image 2026-11-16 onwards) emits short
+      # branches within the first 5 bytes of some functions (e.g. cCcS::Set), which funchook
+      # cannot relocate, breaking code mods that hook them.
+      - name: Install MSVC ${{env.MSVC_TOOLSET}} toolset
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products * -format json | ConvertFrom-Json | Select-Object -First 1
+          $catalog = "$env:ProgramData\Microsoft\VisualStudio\Packages\_Instances\$($vs.instanceId)\catalog.json"
+          $ids = (Get-Content $catalog -Raw | ConvertFrom-Json).packages.id | Sort-Object -Unique
+          $ver = [regex]::Escape($env:MSVC_TOOLSET)
+          $suffixes = @('x86.x64')
+          if ('${{matrix.msvc_arch}}' -match 'arm64') { $suffixes += 'ARM64' }
+          $add = foreach ($s in $suffixes) {
+            $match = $ids | Where-Object { $_ -match "^Microsoft\.VisualStudio\.Component\.VC\.$ver\.[0-9.]+\.$([regex]::Escape($s))$" } | Select-Object -Last 1
+            if (-not $match) {
+              Write-Host "Available versioned MSVC components:"
+              $ids | Where-Object { $_ -match '^Microsoft\.VisualStudio\.Component\.VC\.14\.[0-9]+\.[0-9.]+\.(x86\.x64|ARM64)$' } | ForEach-Object { Write-Host "  $_" }
+              throw "No MSVC $env:MSVC_TOOLSET component for $s in VS $($vs.installationVersion)"
+            }
+            $match
+          }
+          Write-Host "Installing: $($add -join ', ')"
+          $installerArgs = @('modify', '--installPath', "`"$($vs.installationPath)`"", '--quiet', '--norestart', '--nocache')
+          foreach ($id in $add) { $installerArgs += @('--add', $id) }
+          $p = Start-Process -FilePath "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\setup.exe" `
+            -ArgumentList $installerArgs -Wait -PassThru -NoNewWindow
+          if ($p.ExitCode -notin 0, 3010) { throw "VS installer exited with $($p.ExitCode)" }
+
       - name: Enable Visual Studio environment
         uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: ${{matrix.msvc_arch}}
+          toolset: ${{env.MSVC_TOOLSET}}
+
+      - name: Verify MSVC toolset
+        shell: pwsh
+        run: |
+          Write-Host "VCToolsVersion=$env:VCToolsVersion"
+          if (-not $env:VCToolsVersion.StartsWith("$env:MSVC_TOOLSET.")) {
+            throw "Expected MSVC $env:MSVC_TOOLSET, got $env:VCToolsVersion"
+          }
 
       # msvc-dev-cmd sets VCPKG_ROOT, set it back
       - name: Override VCPKG_ROOT
