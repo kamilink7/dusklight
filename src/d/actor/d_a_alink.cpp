@@ -18776,16 +18776,23 @@ int daAlink_c::execute() {
                 if (checkReinRide() && checkUpperGuardAnime()) {
                     setBodyAngleRideReadyAnime();
                 } else if (!checkSmallUpperGuardAnime() && !checkWolf()) {
+                    bool crouchAim = mIsCrouching && (mProcID == PROC_WAIT || mProcID == PROC_MOVE);
+
                     if (!checkModeFlg(MODE_UNK_20000000)) {
-                        if (checkUpperGuardAnime()) {
+                        if (crouchAim) {
+                            cLib_addCalcAngleS(&mBodyAngle.x, mCrouchAimX, 4, 0xC00, 0x180);
+                            field_0x310a = mBodyAngle.x;
+                        }
+                        else if (checkUpperGuardAnime()) {
                             setBodyAngleXReadyAnime(0);
-                        } else if (!checkUpperReadyThrowAnime()) {
+                        }
+                        else if (!checkUpperReadyThrowAnime()) {
                             cLib_addCalcAngleS(&mBodyAngle.x, 0, 4, 0xC00, 0x180);
                         }
                     }
 
                     if (!checkModeFlg(MODE_UNK_40000000)) {
-                        cLib_addCalcAngleS(&mBodyAngle.y, 0, 4, 0xC00, 0x180);
+                        cLib_addCalcAngleS(&mBodyAngle.y, crouchAim ? mCrouchAimY: 0, 4, 0xC00, 0x180);
                     }
                 }
             }

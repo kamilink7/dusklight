@@ -190,6 +190,11 @@ BOOL daAlink_c::checkShieldCrouch() {
 }
 
 void daAlink_c::setShieldCrouch() {
+    f32 stickX = mDoCPd_c::getStickX(PAD_1);
+    f32 stickY = mDoCPd_c::getStickY(PAD_1);
+    mCrouchAimY = (s16)(-stickX * mpHIO->mGuard.m.mGuardLRAngleMax);
+    mCrouchAimX = (s16)(-stickY * mpHIO->mGuard.m.mGuardFBAngleMax);
+
     if (mNormalSpeed >= 10.0f) {
         seStartMapInfoLevel(Z2SE_FN_LINK_SLIP);
         setFootEffectProcType(1);

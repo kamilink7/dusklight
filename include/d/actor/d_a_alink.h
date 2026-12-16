@@ -4568,10 +4568,10 @@ public:
     bool checkAimContext();
     bool checkAimInputContext();
 
-    bool mIsRollstab = false;
+    bool mIsRollstab = false; // Used for preventing rollstabs on targeted forward rolls
 
     s16 mSkillCooldown = 0;
-    s16 mWaitThisLong = 0;
+    s16 mWaitThisLong = 0; // General purpose timer for delaying stuff
     s16 mRiposteTimer = 0;
     bool mIsNormalParry = false;
     bool mIsDeflect = false;
@@ -4585,6 +4585,8 @@ public:
     bool mIsWolfDodge = false;
     bool mCanWolfDodge = false;
     s16 mGuardBreakTimer = 0;
+    s16 mCrouchAimX = 0; // Using these for defining where the shield moves with stick input while crouching
+    s16 mCrouchAimY = 0;
 #endif
 };  // Size: 0x385C
 
