@@ -271,6 +271,7 @@ struct UserSettings {
         ConfigVar<bool> alternateParry;
         ConfigVar<bool> combinedParry;
         ConfigVar<bool> meterSpin;
+        ConfigVar<bool> toggleRDodge;
         ConfigVar<bool> dodgeCancel;
         ConfigVar<bool> jumpStrikeCancel;
         ConfigVar<bool> progressiveCombos;

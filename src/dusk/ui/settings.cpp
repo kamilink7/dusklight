@@ -1629,6 +1629,11 @@ SettingsWindow::SettingsWindow(bool prelaunch) : mPrelaunch(prelaunch) {
                 .key = "Manual Shielding",
                 .helpText = "Disables automatic shielding on target lock. Required for some new mechanics (like Deflect) to work properly or at all.",
             });
+        config_bool_select(leftPane, rightPane, getSettings().game.toggleRDodge,
+            {
+            .key = "Toggle Side Roll Behavior",
+            .helpText = "Side rolling is normally accessible in LT by holding R while giving a dodge input. Toggle this to invert the behavior, so that (side) rolls are the default and holding R procs the vanilla dodge."
+            });
         config_bool_select(leftPane, rightPane, getSettings().game.dodgeCancel,
             {
                 .key = "Attack Dodge Cancel",

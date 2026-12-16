@@ -80,6 +80,7 @@ UserSettings g_userSettings = {
         .alternateParry {"game.alternateParry", false},
         .combinedParry {"game.combinedParry", false},
         .meterSpin {"game.meterSpin", false},
+        .toggleRDodge {"game.toggleRDodge", false},
         .dodgeCancel {"game.dodgeCancel", false},
         .jumpStrikeCancel {"game.jumpStrikeCancel", false},
         .progressiveCombos {"game.progressiveCombos", false},
@@ -358,6 +359,7 @@ void registerSettings() {
     Register(g_userSettings.game.alternateParry);
     Register(g_userSettings.game.combinedParry);
     Register(g_userSettings.game.meterSpin);
+    Register(g_userSettings.game.toggleRDodge);
     Register(g_userSettings.game.dodgeCancel);
     Register(g_userSettings.game.jumpStrikeCancel);
     Register(g_userSettings.game.progressiveCombos);

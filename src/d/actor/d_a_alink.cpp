@@ -11980,6 +11980,19 @@ BOOL daAlink_c::checkMoveDoAction() {
                 return true;
             }
 
+            if (dusk::getSettings().game.toggleRDodge && !(mDoCPd_c::getHoldR(PAD_1) || mDoCPd_c::getHoldLockR(PAD_1) || mDoCPd_c::getTrigR(PAD_1))) {
+                if (direction == DIR_LEFT) {
+                    mIsSideRoll = true;
+                    mWaitThisLong = 30;
+                    return procSideRollInit(2);
+                }
+                if (direction == DIR_RIGHT) {
+                    mIsSideRoll = true;
+                    mWaitThisLong = 30;
+                    return procSideRollInit(1);
+                }
+            }
+
             return procSideStepInit(direction);
         }
 
@@ -18470,12 +18483,12 @@ int daAlink_c::execute() {
             if ((checkNoResetFlg2(FLG2_UNK_8000000) && dusk::getSettings().game.enableManualShield) || (dusk::getSettings().game.dodgeCancel
                 && mComboCutCount != 0 && mComboCutCount != 4 && (mDoCPd_c::getHoldLockR(PAD_1) || mDoCPd_c::getTrigR(PAD_1)))) {
                 if (mDoCPd_c::getTrigA(PAD_1)) {
-                    if (direction == DIR_LEFT) {
+                    if (direction == DIR_LEFT && !(dusk::getSettings().game.toggleRDodge && (mDoCPd_c::getHoldLockR(PAD_1) || mDoCPd_c::getTrigR(PAD_1)))) {
                         procSideRollInit(2);
                         mIsSideRoll = true;
                         mWaitThisLong = 30;
                     }
-                    else if (direction == DIR_RIGHT) {
+                    else if (direction == DIR_RIGHT && !(dusk::getSettings().game.toggleRDodge && (mDoCPd_c::getHoldLockR(PAD_1) || mDoCPd_c::getTrigR(PAD_1)))) {
                         procSideRollInit(1);
                         mIsSideRoll = true;
                         mWaitThisLong = 30;
