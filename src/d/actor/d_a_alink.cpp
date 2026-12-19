@@ -11932,11 +11932,14 @@ BOOL daAlink_c::checkItemAction() {
                 // Let B display the shield attack prompt if requisite skill meter
                 if (!dusk::getSettings().game.suppressButtonPrompts && mSkillCooldown <= 150)
                     setBStatus(BUTTON_STATUS_SHIELD_ATTACK);
-                if (mDoCPd_c::getTrigB(PAD_1) && mSkillCooldown <= 150)
+                if (mDoCPd_c::getTrigB(PAD_1) && dusk::getSettings().game.enableManualShield && mSkillCooldown <= 150)
                     return procGuardAttackInit();
+                if (mDoCPd_c::getTrigR(PAD_1) && !dusk::getSettings().game.enableManualShield) {
+                    return procGuardAttackInit();
+                }
             }
             // if easy quick spin is ON,
-            else if (mDoCPd_c::getHoldLockR(PAD_1) && dusk::getSettings().game.easyQuickSpin) {
+            else if (mDoCPd_c::getHoldLockR(PAD_1) && dusk::getSettings().game.easyQuickSpin && !dusk::getSettings().game.enableManualShield) {
                 // Let B display the shield attack prompt if requisite skill meter and not meeting easy quick spin requirements
                 if (!dusk::getSettings().game.suppressButtonPrompts && mSkillCooldown <= 150
                     && getCutDirection() != DIR_LEFT && getCutDirection() != DIR_RIGHT)
