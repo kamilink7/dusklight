@@ -264,6 +264,7 @@ struct UserSettings {
         ConfigVar<bool> autoSave;
         ConfigVar<bool> enhancedMapMenus;
         ConfigVar<bool> aimingReticle;
+        ConfigVar<bool> noHitStun;
         ConfigVar<bool> sturdierWolfLink;
         ConfigVar<bool> progressiveDefense;
         ConfigVar<bool> enableSkillMeter;
@@ -289,6 +290,7 @@ struct UserSettings {
         ConfigVar<bool> enableControllerToasts;
         ConfigVar<bool> enableDiscordPresence;
         ConfigVar<MenuScaling> menuScalingMode;
+        ConfigVar<bool> noActorDistanceCull;
         ConfigVar<bool> wolfGear;
         ConfigVar<bool> shadowMidna;
         ConfigVar<bool> invisibleMidna;
@@ -376,6 +378,7 @@ struct UserSettings {
         ConfigVar<MagicArmorMode> armorRupeeDrain;
         ConfigVar<bool> invincibleEnemies;
         ConfigVar<bool> easyQuickSpin;
+        ConfigVar<bool> infiniteEponaStamina;
         ConfigVar<bool> insulatedZoraArmor;
 
         // Technical

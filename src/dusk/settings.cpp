@@ -73,6 +73,7 @@ UserSettings g_userSettings = {
         .autoSave {"game.autoSave", false},
         .enhancedMapMenus {"game.enhancedMapMenus", false},
         .aimingReticle {"game.aimingReticle", false},
+        .noHitStun {"game.noHitStun", false},
         .sturdierWolfLink {"game.sturdierWolfLink", false},
         .progressiveDefense {"game.progressiveDefense", false},
         .enableSkillMeter {"game.enableSkillMeter", false},
@@ -98,6 +99,7 @@ UserSettings g_userSettings = {
         .enableControllerToasts {"game.enableControllerToasts", true},
         .enableDiscordPresence {"game.enableDiscordPresence", true},
         .menuScalingMode {"game.menuScalingMode", MenuScaling::Wii},
+        .noActorDistanceCull {"game.noActorDistanceCull", false},
         .wolfGear {"game.wolfGear", false},
         .shadowMidna {"game.shadowMidna", false},
         .invisibleMidna {"game.invisibleMidna", false},
@@ -190,6 +192,7 @@ UserSettings g_userSettings = {
         .armorRupeeDrain {"game.armorRupeeDrain", MagicArmorMode::NORMAL},
         .invincibleEnemies {"game.invincibleEnemies", false},
         .easyQuickSpin {"game.easyQuickSpin", false},
+        .infiniteEponaStamina {"game.infiniteEponaStamina", false},
         .insulatedZoraArmor {"game.insulatedZoraArmor", false},
 
         // Technical
@@ -304,7 +307,7 @@ void registerSettings() {
     Register(g_userSettings.video.rememberWindowSize);
     Register(g_userSettings.video.lastWindowWidth);
     Register(g_userSettings.video.lastWindowHeight);
-    Register(g_userSettings.video.uiScale, 
+    Register(g_userSettings.video.uiScale,
         [](const int&, const int&) { dusk::ui::apply_scale(); });
 
     // Audio
@@ -352,6 +355,7 @@ void registerSettings() {
     Register(g_userSettings.game.autoSave);
     Register(g_userSettings.game.enhancedMapMenus);
     Register(g_userSettings.game.aimingReticle);
+    Register(g_userSettings.game.noHitStun);
     Register(g_userSettings.game.sturdierWolfLink);
     Register(g_userSettings.game.progressiveDefense);
     Register(g_userSettings.game.enableSkillMeter);
@@ -379,6 +383,7 @@ void registerSettings() {
     Register(g_userSettings.game.touchCameraYSensitivity);
     Register(g_userSettings.game.minimalHUD);
     Register(g_userSettings.game.hudScale);
+    Register(g_userSettings.game.noActorDistanceCull);
     Register(g_userSettings.game.pauseOnFocusLost,
         [](const bool& value, const bool&) { aurora_set_pause_on_focus_lost(value); });
     Register(g_userSettings.game.enableDiscordPresence);
@@ -437,6 +442,7 @@ void registerSettings() {
     Register(g_userSettings.game.alwaysGreatspin);
     Register(g_userSettings.game.invincibleEnemies);
     Register(g_userSettings.game.easyQuickSpin);
+    Register(g_userSettings.game.infiniteEponaStamina);
 
     Register(g_userSettings.game.insulatedZoraArmor);
     Register(g_userSettings.game.enableFrameInterpolation);
