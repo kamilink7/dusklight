@@ -169,9 +169,13 @@ BOOL daAlink_c::checkCutTypeNoBlur() const {
 bool daAlink_c::checkCutTurnInput() const {
     #if TARGET_PC
     int direction = getDirectionFromCurrentAngle();
-    if (mDoCPd_c::getHoldR(PAD_1) && (direction == DIR_LEFT || direction == DIR_RIGHT)
-        && dusk::getSettings().game.easyQuickSpin) {
-        return true;
+    if (mDoCPd_c::getHoldR(PAD_1)&& dusk::getSettings().game.easyQuickSpin) {
+        if (dusk::getSettings().game.enableManualShield && (direction == DIR_LEFT || direction == DIR_RIGHT)) {
+            return true;
+        }
+        if (!dusk::getSettings().game.enableManualShield) {
+            return true;
+        }
     }
     #endif
 

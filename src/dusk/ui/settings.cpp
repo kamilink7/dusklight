@@ -1864,7 +1864,7 @@ SettingsWindow::SettingsWindow(bool prelaunch) : mPrelaunch(prelaunch) {
         addCheat(
             "Moon Jump (R+A)", getSettings().game.moonJump, "Hold R and A to rise into the air.");
         addCheat(
-            "Easy Quick Spin (R+B+Direction)", getSettings().game.easyQuickSpin, "Hold R and Left/Right to always do a Quick Spin when attacking with B.");
+            "Easy Quick Spin (R+B+Direction)", getSettings().game.easyQuickSpin, "If Manual Shielding and/or Crouch Shielding is ON, Hold R and Left/Right to always do a Quick Spin when attacking with B. If targeting while Manual Shielding is OFF, a directional input is not necessary.");
 
         addCheat("Super Clawshot", getSettings().game.superClawshot,
             "Extends Clawshot behavior beyond the normal game rules.");
