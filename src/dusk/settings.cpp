@@ -86,6 +86,8 @@ UserSettings g_userSettings = {
         .jumpStrikeCancel {"game.jumpStrikeCancel", false},
         .progressiveCombos {"game.progressiveCombos", false},
         .enableCrouchShield {"game.enableCrouchShield", false},
+        .invertCrouchX {"game.invertCrouchX", false},
+        .invertCrouchY {"game.invertCrouchY", false},
         .enableManualShield {"game.enableManualShield", false},
         .slowerEnemies {"game.slowerEnemies", false},
 
@@ -368,6 +370,8 @@ void registerSettings() {
     Register(g_userSettings.game.jumpStrikeCancel);
     Register(g_userSettings.game.progressiveCombos);
     Register(g_userSettings.game.enableCrouchShield);
+    Register(g_userSettings.game.invertCrouchX);
+    Register(g_userSettings.game.invertCrouchY);
     Register(g_userSettings.game.enableManualShield);
     Register(g_userSettings.game.slowerEnemies);
     Register(g_userSettings.game.enableMirrorMode);

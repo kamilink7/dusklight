@@ -277,6 +277,8 @@ struct UserSettings {
         ConfigVar<bool> jumpStrikeCancel;
         ConfigVar<bool> progressiveCombos;
         ConfigVar<bool> enableCrouchShield;
+        ConfigVar<bool> invertCrouchX;
+        ConfigVar<bool> invertCrouchY;
         ConfigVar<bool> enableManualShield;
         ConfigVar<bool> slowerEnemies;
 

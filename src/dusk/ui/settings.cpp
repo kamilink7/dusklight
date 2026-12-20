@@ -1628,6 +1628,16 @@ SettingsWindow::SettingsWindow(bool prelaunch) : mPrelaunch(prelaunch) {
                 .key = "Crouch Shielding",
                 .helpText = "Enables crouch shielding and crouch attacks a la N64 Zelda games.",
             });
+        config_bool_select(leftPane, rightPane, getSettings().game.invertCrouchX,
+            {
+                .key = "Invert Crouch Shield X-axis",
+                .helpText = "Inverts shield aiming X-axis.",
+            });
+        config_bool_select(leftPane, rightPane, getSettings().game.invertCrouchY,
+            {
+                .key = "Invert Crouch Shield Y-axis",
+                .helpText = "Inverts shield aiming Y-axis.",
+            });
         config_bool_select(leftPane, rightPane, getSettings().game.enableManualShield,
             {
                 .key = "Manual Shielding",
