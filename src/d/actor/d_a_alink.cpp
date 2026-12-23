@@ -11928,45 +11928,32 @@ BOOL daAlink_c::checkItemAction() {
             ) && ((mLinkAcch.ChkGroundHit() || checkMagneBootsOn()) && dComIfGp_getRStatus() == 0)
             )
         {
-            // Old shield attack handling
+            if (dusk::getSettings().game.enableManualShield && !dusk::getSettings().game.suppressButtonPrompts
+                && mDoCPd_c::getHoldLockR(PAD_1) && mSkillCooldown <= 150) {
+                setBStatus(BUTTON_STATUS_SHIELD_ATTACK);
+            }
+            else if (!dusk::getSettings().game.enableManualShield && !dusk::getSettings().game.suppressButtonPrompts
+                && mSkillCooldown <= 150) {
+                setRStatus(BUTTON_STATUS_SHIELD_ATTACK);
+            }
 
-            // setRStatus(BUTTON_STATUS_SHIELD_ATTACK)
-
+            // setRStatus(BUTTON_STATUS_SHIELD_ATTACK);
             // if (spActionTrigger()) {
                 // return procGuardAttackInit();
 
             // New shield attack handling
             // If easy quick spin is OFF,
             if (!dusk::getSettings().game.easyQuickSpin) {
-                // Let B display the shield attack prompt if requisite skill meter
-                if (!dusk::getSettings().game.suppressButtonPrompts && mSkillCooldown <= 150) {
-                    if (dusk::getSettings().game.enableManualShield && mDoCPd_c::getHoldLockR(PAD_1)) {
-                        setBStatus(BUTTON_STATUS_SHIELD_ATTACK);
-                    }
-                    else {
-                        setRStatus(BUTTON_STATUS_SHIELD_ATTACK);
-                    }
-                }
                 if (mDoCPd_c::getHoldLockR(PAD_1) && mDoCPd_c::getTrigB(PAD_1) && dusk::getSettings().game.enableManualShield && mSkillCooldown <= 150) {
                     return procGuardAttackInit();
                 }
-                if (mDoCPd_c::getTrigR(PAD_1) && !dusk::getSettings().game.enableManualShield && mSkillCooldown <= 150) {
+                if (spActionTrigger() && !dusk::getSettings().game.enableManualShield && mSkillCooldown <= 150) {
                     return procGuardAttackInit();
                 }
             }
             // if easy quick spin is ON,
             else if (dusk::getSettings().game.easyQuickSpin) {
-                // Let B display the shield attack prompt if requisite skill meter and not meeting easy quick spin requirements
-                if (!dusk::getSettings().game.suppressButtonPrompts && mSkillCooldown <= 150) {
-                    if (dusk::getSettings().game.enableManualShield && mDoCPd_c::getHoldLockR(PAD_1) &&
-                        getCutDirection() != DIR_LEFT && getCutDirection() != DIR_RIGHT) {
-                        setBStatus(BUTTON_STATUS_SHIELD_ATTACK);
-                    }
-                    else {
-                        setRStatus(BUTTON_STATUS_SHIELD_ATTACK);
-                    }
-                }
-                if (mDoCPd_c::getTrigR(PAD_1) && !dusk::getSettings().game.enableManualShield) {
+                if (spActionTrigger() && !dusk::getSettings().game.enableManualShield && mSkillCooldown <= 150) {
                     return procGuardAttackInit();
                 }
                 if (mDoCPd_c::getHoldLockR(PAD_1) && mDoCPd_c::getTrigB(PAD_1)) {
